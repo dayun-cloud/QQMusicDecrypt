@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>QQ 音乐解密器</title>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <img id="appIcon" class="logo" alt=""/>
+      <div class="brand-text">
+        <h1>QQ 音乐解密器</h1>
+        <p>借助运行中的客户端读取明文,不修改、不联网</p>
+      </div>
+    </div>
+    <div class="env">
+      <span id="envPill" class="pill pill-idle">
+        <span class="dot"></span><span id="envText">检测中…</span>
+      </span>
+      <button id="btnProbe" class="btn btn-ghost">环境检测</button>
+    </div>
+    <div class="win-controls">
+      <button id="btnMin" class="wc" title="最小化" aria-label="最小化">
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M0 5h10" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </button>
+      <button id="btnMax" class="wc" title="最大化" aria-label="最大化"></button>
+      <button id="btnClose" class="wc wc-close" title="关闭" aria-label="关闭">
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M0 0l10 10M10 0L0 10" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <button id="btnAddFiles" class="btn">添加文件</button>
+    <button id="btnAddFolder" class="btn">添加文件夹</button>
+    <label class="check">
+      <input type="checkbox" id="chkRecursive" checked/>
+      <span>包含子目录</span>
+    </label>
+    <div class="spacer"></div>
+    <span id="fileCount" class="muted">0 个文件</span>
+    <button id="btnClear" class="btn btn-ghost">清空</button>
+  </section>
+
+  <section class="list-wrap">
+    <div id="emptyState" class="empty">
+      <div class="empty-icon">♪</div>
+      <p>还没有待解密的文件</p>
+      <p class="muted">支持 .mflac / .mgg / .mmp4</p>
+    </div>
+    <table id="fileTable" class="file-table hidden">
+      <thead>
+      <tr>
+        <th class="col-name">文件</th>
+        <th class="col-size">大小</th>
+        <th class="col-status">状态</th>
+        <th class="col-msg">说明</th>
+        <th class="col-act"></th>
+      </tr>
+      </thead>
+      <tbody id="fileBody"></tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <label class="field">
+        <span class="field-label">输出目录</span>
+        <input type="text" id="outputDir" class="input" placeholder="请选择输出目录"/>
+      </label>
+      <button id="btnPickOut" class="btn">选择</button>
+      <button id="btnOpenOut" class="btn btn-ghost">打开</button>
+    </div>
+
+    <div class="footer-row">
+      <label class="check">
+        <input type="checkbox" id="chkOverwrite"/>
+        <span>覆盖已存在的输出文件</span>
+      </label>
+      <div class="spacer"></div>
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+        <span id="progressText" class="muted">0 / 0</span>
+      </div>
+      <button id="btnCancel" class="btn btn-ghost hidden">取消</button>
+      <button id="btnStart" class="btn btn-primary">开始解密</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>
